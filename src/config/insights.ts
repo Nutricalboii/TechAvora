@@ -693,6 +693,70 @@ export const insights: Insight[] = [
       { title: 'Inforcer research on AI data governance gaps, November 19, 2026', url: 'https://www.itpro.com/security/data-protection/inforcer-report-finds-major-data-governance-gap-among-businesses-deploying-ai' },
     ],
   },
+  {
+    slug: 'operating-ai-agents-across-jagged-frontier',
+    title: 'Operating AI Agents Across the Jagged Frontier',
+    description: 'What uneven agent performance means for AI data operations: evaluate by task, preserve failure evidence, and keep human review where it changes decisions.',
+    summary: 'A recent OpenAI report shows why one overall agent score can hide important differences between tasks. Teams should build task-specific evaluation data, trace failures to their inputs, and set review gates around consequential actions.',
+    topic: 'Production AI',
+    serviceSlug: 'ai-solutions',
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-01',
+    sections: [
+      {
+        heading: 'Averages hide where agents struggle',
+        paragraphs: [
+          'In a November 18, 2026 report, OpenAI described internal measurements of coding agents on research work. For tasks estimated to take a person two to four hours, the reported success rate rose from 23% in March to 46% in October. Yet the report’s task-level results varied: monitoring training runs was reported at 79%, launching training runs at 35%, and writing inference and serving code at 25%. The figures describe OpenAI’s internal task set and should not be treated as a forecast for another organization’s workflows.',
+          'The operational lesson is that a single “agent accuracy” figure is too blunt to govern a mixed workload. A system may perform well on routine monitoring while still needing close oversight for a release, a data transformation, or an action that affects production. Teams need evidence at the level where the work actually differs.',
+        ],
+      },
+      {
+        heading: 'Build an evaluation set around real work units',
+        paragraphs: [
+          'Start by splitting a broad workflow into observable task types: retrieve a source, validate a schema, investigate an anomaly, draft a change, or execute a release step. For each type, define what counts as success, what evidence the agent must provide, and which errors require escalation. OpenAI’s agent-evaluation guidance recommends starting with representative traces to diagnose behavior, then using datasets and repeatable evaluation runs to compare changes rather than relying on a generic score.',
+          'Assemble examples from approved historical work, carefully reviewed edge cases, and new cases found during operation. Record the input version, expected outcome, rationale, and review status. Keep evaluation examples separate from material used to tune prompts or instructions when you need an honest check of generalization.',
+        ],
+        bullets: [
+          'Measure completion, correctness, and safe handling separately for each task family.',
+          'Include difficult and ambiguous cases, with a defined abstain or escalation outcome.',
+          'Track results by source, data shape, and workflow stage where those distinctions matter.',
+        ],
+      },
+      {
+        heading: 'Make the evidence traceable',
+        paragraphs: [
+          'When an agent produces a wrong result, preserve the relevant input snapshot, data version, instructions, tool outputs, and final decision. This lets reviewers distinguish a bad source record from a weak label, an unclear rule, or a reasoning failure. Without that chain, teams may “fix the model” when the underlying issue is a broken data contract or missing context.',
+          'For data operations, useful checks include required-field and type validation, source freshness, duplicate detection, and a review of the examples behind a quality score. Attach failures to an owner and a response path. A score without a concrete investigation step is only a dashboard decoration.',
+        ],
+      },
+      {
+        heading: 'Put human review where it changes the outcome',
+        paragraphs: [
+          'Human review is most useful when reviewers have the source evidence, a clear rubric, and authority to accept, correct, or stop the proposed action. Route uncertain cases and high-impact operations for review; let well-tested, reversible tasks use lighter checks if their risk supports it. Revisit those boundaries when inputs, tools, or task definitions change.',
+          'The OpenAI report itself emphasizes that performance differs by task and that people remain central to the research loop. That is a practical design constraint: automation should expand only where measured task evidence supports it, and the review process should retain examples that reveal where the boundary sits.',
+        ],
+      },
+      {
+        heading: 'Turn failures into the next evaluation cases',
+        paragraphs: [
+          'Review failure and escalation records on a regular cadence. If a pattern reflects a missing data condition, add representative examples and clarify the input contract. If instructions are ambiguous, revise them and test the revised rule against prior disagreements. If the task has changed, update the evaluation set and record why the old result is no longer comparable.',
+          'A dependable agent workflow is built from scoped tasks, representative evaluation data, traceable evidence, and explicit review gates. These practices help teams decide where automation is useful today, where it needs support, and what new evidence is required before its role expands.',
+        ],
+      },
+      {
+        heading: 'Industry context: reported agent gains remain uneven',
+        paragraphs: [
+          'OpenAI published “Research acceleration: The jagged frontier” on November 18, 2026, reporting internal measurements from March through October and task-level variation across research activities. TechRadar covered the findings on November 21. Both accounts point to an important limit: the figures describe one organization’s internal work and should not be transferred directly to another team’s workload.',
+        ],
+      },
+    ],
+    references: [
+      { title: 'TechRadar, OpenAI claims AI agents now complete nearly half of two-to-four-hour research tasks, November 21, 2026', url: 'https://www.techradar.com/pro/openai-claims-ai-agents-now-complete-nearly-half-of-two-to-four-hour-research-tasks-on-their-own-but-says-humans-are-still-central-to-ai-development' },
+      { title: 'OpenAI, Research acceleration: The jagged frontier, November 18, 2026', url: 'https://openai.com/index/research-acceleration-jagged-frontier/' },
+      { title: 'OpenAI API, Evaluate agent workflows', url: 'https://developers.openai.com/api/docs/guides/agent-evals' },
+      { title: 'OpenAI API, Tracing agents', url: 'https://developers.openai.com/api/docs/guides/agents-api/tracing' },
+    ],
+  },
 ];
 
 export const insightBySlug = Object.fromEntries(insights.map((insight) => [insight.slug, insight])) as Record<string, Insight>;
