@@ -757,6 +757,105 @@ export const insights: Insight[] = [
       { title: 'OpenAI API, Tracing agents', url: 'https://developers.openai.com/api/docs/guides/agents-api/tracing' },
     ],
   },
+  {
+    slug: 'ai-factory-buildout-data-readiness',
+    title: 'AI Factory Capacity Starts With Data Readiness',
+    description: 'What large AI infrastructure announcements mean for the data quality, lineage, and evaluation work that production AI still depends on.',
+    summary: 'More compute expands what organizations can train and serve, but infrastructure alone does not make an AI workflow reliable. Teams still need traceable inputs, clear data quality rules, representative evaluation, and operational ownership.',
+    topic: 'Production AI',
+    serviceSlug: 'ai-solutions',
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-01',
+    sections: [
+      {
+        heading: 'Infrastructure announcements are also data operations signals',
+        paragraphs: [
+          'On November 30, 2026, NVIDIA announced plans with partners to build AI factories in Israel, with deployments phased through 2030. The announcement describes infrastructure intended for AI training and inference at substantial scale. It is a capacity plan, not evidence that every organization will gain the same capabilities or outcomes.',
+          'For teams building AI products, the useful question is what must be ready around the compute. Larger training and serving capacity can increase the volume of data, evaluations, model versions, and operational events a team must manage. Those inputs need owners and a reliable path from source to use.',
+        ],
+      },
+      {
+        heading: 'Establish the data contract before throughput grows',
+        paragraphs: [
+          'Document the source, permitted use, schema, freshness expectations, transformation history, and quality checks for each important dataset. A contract should explain what happens when a field disappears, a feed arrives late, or a distribution shifts. Without those decisions, extra infrastructure can move bad or unsuitable data faster through the pipeline.',
+          'Keep dataset and transformation versions attached to training and evaluation runs. When a result changes, teams should be able to identify which inputs and processing steps changed, instead of reconstructing the history from memory.',
+        ],
+        bullets: [
+          'Define required fields, valid ranges, freshness, and exception handling.',
+          'Record lineage from source through transformation to model use.',
+          'Assign an owner to investigate failures and approve documented exceptions.',
+        ],
+      },
+      {
+        heading: 'Scale evaluation with the workload',
+        paragraphs: [
+          'More compute makes it possible to run more experiments, but the number of runs is not a substitute for a sound evaluation design. Maintain representative test data, separate it from tuning inputs, and measure outcomes by task and important data slices. Preserve examples of failures so teams can distinguish source defects, coverage gaps, and model behavior.',
+          'For inference workflows, monitor input quality and output behavior after release. Make thresholds and response steps explicit: an alert might quarantine a feed, trigger human review, or pause a rollout, depending on the use and impact.',
+        ],
+      },
+      {
+        heading: 'Plan for the operational footprint',
+        paragraphs: [
+          'Infrastructure plans unfold over time and across providers. Keep deployment assumptions, capacity dependencies, data residency constraints, access controls, and recovery procedures visible to the people who own the AI workflow. Revisit those assumptions as the system or provider changes.',
+          'NVIDIA’s announcement is a timely reminder that AI infrastructure is expanding. A durable production plan pairs that capacity with governed data, repeatable evaluation, and clear operating responsibility. Those practices help teams make informed decisions about readiness without treating hardware availability as proof of product quality.',
+        ],
+      },
+    ],
+    references: [
+      { title: 'NVIDIA, AI infrastructure buildout in Israel, November 30, 2026', url: 'https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout' },
+      { title: 'Associated Press, Nvidia and others unveil plans for AI factory build-out in Israel, November 30, 2026', url: 'https://apnews.com/article/nvidia-israel-blackwell-ai-eb8da43ddb57206f53777f53a6b877fe' },
+    ],
+  },
+  {
+    slug: 'gpu-location-tracking-ai-asset-lineage',
+    title: 'GPU Location Tracking Is an AI Asset Lineage Problem',
+    description: 'NVIDIA’s new Fleet Intelligence requirement highlights why AI infrastructure needs reliable asset identity, location records, and auditable operational data.',
+    summary: 'NVIDIA announced a Fleet Intelligence requirement for non-US neocloud providers. The operational lesson for AI teams is broader: keep infrastructure inventory accurate, traceable, and connected to the systems and workloads that depend on it.',
+    topic: 'AI operations',
+    serviceSlug: 'ai-solutions',
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-01',
+    sections: [
+      {
+        heading: 'A new announcement puts infrastructure records in focus',
+        paragraphs: [
+          'On November 30, 2026, NVIDIA announced an expanded export-control compliance program. The company said non-US neocloud providers will be required to use Fleet Intelligence, a secure tool for verifying product identity and location in support of customer and government audits. This is a stated requirement for that provider category; it should not be read as a universal rule for every AI company or data center.',
+          'The announcement makes a practical data operations issue visible: infrastructure facts such as which accelerator is deployed, where it is, and which software stack it runs need to be trustworthy and reviewable. NVIDIA’s technical documentation describes infrastructure inventory fields including identity, location, topology, software, health, and allocation.',
+        ],
+      },
+      {
+        heading: 'Treat inventory as a maintained data product',
+        paragraphs: [
+          'A spreadsheet snapshot can become stale as equipment moves, is repaired, or is reassigned. Define an authoritative source for asset identity and location, identify which system owns each field, and record when the information was observed. Reconcile records against deployment and management systems on a defined cadence.',
+          'Link inventory records to the workloads and services that depend on them. That relationship can help operators understand which systems are affected by a hardware change and provide reviewers with a coherent record of the environment at a particular point in time.',
+        ],
+        bullets: [
+          'Use stable asset identifiers and controlled location values.',
+          'Record source, observation time, and responsible owner for key fields.',
+          'Track changes and reconcile discrepancies rather than silently overwriting them.',
+        ],
+      },
+      {
+        heading: 'Design evidence for audits and incident response',
+        paragraphs: [
+          'A useful record answers what the asset is, where it was reported, when that fact was checked, which system supplied it, and who can resolve a mismatch. Keep relevant changes and verification results in an auditable history with access controls appropriate to the environment.',
+          'NVIDIA’s Inference Ready Infrastructure documentation describes validation of inventory and infrastructure through acceptance checks. The general lesson is to connect asset records to repeatable verification, while being clear about the scope and limits of each check.',
+        ],
+      },
+      {
+        heading: 'Keep compliance claims scoped to the evidence',
+        paragraphs: [
+          'Asset tracking supports operations and can support an audit, but a location record by itself does not establish that a deployment meets every legal, contractual, or security obligation. Teams should map applicable requirements with qualified internal or external advisers and retain evidence that matches the specific control being assessed.',
+          'As AI infrastructure becomes more distributed, consistent identity, lineage, and verification data make it easier to operate systems responsibly. Start with an authoritative inventory, measure its completeness and freshness, and define a response when records disagree.',
+        ],
+      },
+    ],
+    references: [
+      { title: 'NVIDIA, Expanded national security and export controls compliance programs, November 30, 2026', url: 'https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Expanded-National-Security-and-Export-Controls-Compliance-Programs/default.aspx' },
+      { title: 'NVIDIA DSX, Inference Ready Infrastructure', url: 'https://docs.nvidia.com/dsx/ncp/inference-ready-infrastructure/home' },
+      { title: 'TechCrunch, NVIDIA tightens chip controls with new hires and tracking requirements, November 30, 2026', url: 'https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/' },
+    ],
+  },
 ];
 
 export const insightBySlug = Object.fromEntries(insights.map((insight) => [insight.slug, insight])) as Record<string, Insight>;
