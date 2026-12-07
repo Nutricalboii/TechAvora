@@ -204,7 +204,10 @@ export default function GoogleAnalytics() {
       document.removeEventListener('change', handleChange);
       document.removeEventListener('submit', handleSubmit, true);
     };
-  }, [pathname, consent]);
+  // Consent changes are handled by the event listener above. Keeping this
+  // effect scoped to route changes prevents the consent-triggered rerender
+  // from registering a fresh effect and sending the same page view twice.
+  }, [pathname]);
 
   if (!GA_ID || consent !== 'granted') return null;
 
