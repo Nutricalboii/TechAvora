@@ -856,6 +856,58 @@ export const insights: Insight[] = [
       { title: 'TechCrunch, NVIDIA tightens chip controls with new hires and tracking requirements, November 30, 2026', url: 'https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/' },
     ],
   },
+  {
+    slug: 'ai-cryptography-news-data-inventory',
+    title: 'AI and Encryption: Why Data Teams Need a Cryptographic Inventory',
+    description: 'Recent AI and cryptography reporting is a prompt for a practical data operations step: map sensitive data, encryption dependencies, owners, and migration plans.',
+    summary: 'December reporting on AI-assisted cryptography research does not mean internet encryption has suddenly failed. It does make a durable operations lesson timely: organizations need an inventory of sensitive data, where it moves, which cryptographic systems protect it, and who owns migration decisions.',
+    topic: 'Data governance',
+    serviceSlug: 'data-quality-assurance',
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-07',
+    sections: [
+      {
+        heading: 'Separate the reported finding from the operational response',
+        paragraphs: [
+          'The Associated Press reported on December 5 that Anthropic and OpenAI said researchers using unreleased AI models had found weaknesses in some cryptography protecting online services and had shared findings with the U.S. government. The companies’ joint statement said the work did not represent an immediate, widespread threat to the public. NIST has separately said it remains confident in its post-quantum cryptography standards. These statements are reasons to plan carefully, not to claim that existing systems are already broken.',
+          'For data and platform teams, the useful question is concrete: can you identify which important information depends on cryptographic systems that may need to change, and can you trace those dependencies to a responsible owner? That question is answerable even when the news is still developing.',
+        ],
+      },
+      {
+        heading: 'Build an inventory around data flows',
+        paragraphs: [
+          'Start with information whose confidentiality must last for years, then map the services, storage, backups, APIs, certificates, key-management systems, and vendors involved in collecting or moving it. Record the protocol or cryptographic dependency when known, the system owner, the data-retention period, and the teams that would need to coordinate a change. Mark unknowns explicitly instead of treating an undocumented dependency as safe.',
+          'This is a data lineage exercise as much as a security exercise. A useful record connects a dataset or business process to its source, transformations, destinations, retention rules, and protective controls. If the data catalog and asset inventory use different identifiers, link them so security and data owners are not reconciling separate spreadsheets during a migration.',
+        ],
+        bullets: [
+          'Classify data by sensitivity and how long confidentiality matters.',
+          'Map the systems and vendors that store, transmit, back up, or process it.',
+          'Record known cryptographic dependencies, owners, and replacement constraints.',
+          'Track unknowns, review dates, and decisions in the same change process as data lineage.',
+        ],
+      },
+      {
+        heading: 'Turn the inventory into a staged migration plan',
+        paragraphs: [
+          'NIST’s transition guidance describes migration planning for post-quantum cryptography and highlights the need to understand affected systems and prioritize work. Use the relevant NIST standards and your organization’s security guidance to decide sequencing; do not choose algorithms or make deployment changes from a news headline. Dependencies, interoperability, vendor support, validation, and rollback all need review before production changes.',
+          'A practical first pass can identify long-lived sensitive data, externally exposed services, systems with long upgrade cycles, and third-party dependencies. Assign owners and next review dates, then test the inventory against a real application or data flow. The goal is a reliable view of what must be assessed, not a claim that a checklist by itself makes a system secure.',
+        ],
+      },
+      {
+        heading: 'Keep the record useful after the news cycle',
+        paragraphs: [
+          'Treat the cryptographic inventory as maintained operational metadata. Update it when a service, vendor, data flow, retention policy, or encryption configuration changes. Connect migration work to normal architecture review, procurement, incident response, and data governance so the record stays close to the systems it describes.',
+          'The wider lesson for production AI is familiar: timely decisions depend on traceable data and clear ownership. A current inventory lets teams distinguish verified facts from open questions, prioritize work by data impact, and coordinate changes without overstating what the latest research proves.',
+        ],
+      },
+    ],
+    references: [
+      { title: 'AP: AI models from Anthropic and OpenAI found weaknesses in some of the ways data is protected online (December 5, 2026)', url: 'https://apnews.com/article/bd8ee8d5cfe695f147b2acd85f62b592' },
+      { title: 'OpenAI and Anthropic: Joint statement on recent advances in cryptography (December 5, 2026)', url: 'https://openai.com/index/joint-statement-recent-advances-cryptography/' },
+      { title: 'NIST: Transition to Post-Quantum Cryptography Standards (NIST IR 8547)', url: 'https://www.nist.gov/publications/transition-post-quantum-cryptography-standards' },
+      { title: 'NIST: Statement on implications of recent research on cryptographic security', url: 'https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security' },
+    ],
+  },
 ];
 
 export const insightBySlug = Object.fromEntries(insights.map((insight) => [insight.slug, insight])) as Record<string, Insight>;
