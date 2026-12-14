@@ -907,6 +907,59 @@ export const insights: Insight[] = [
       { title: 'Building a European Multilingual Evaluation Dataset: The MMLU Localisation Project within the EMT Network (technical paper)', url: 'https://arxiv.org/abs/2607.18432' },
     ],
   },
+  {
+    slug: 'audit-and-version-ai-evaluation-data',
+    title: 'AI Evaluation Needs Audited, Versioned Test Data',
+    description:
+      'What benchmark annotation audits and dataset updates mean for evaluating AI systems: verify labels, track revisions, and compare like with like.',
+    summary:
+      'A model score depends on the examples and reference answers used to calculate it. Recent reporting on text-to-SQL benchmark audits, alongside a later BIRD dataset revision, shows why evaluation data needs human review, explicit versions, and reproducible comparisons.',
+    topic: 'AI evaluation',
+    serviceSlug: 'data-quality-assurance',
+    publishedAt: '2026-12-14',
+    updatedAt: '2026-12-14',
+    sections: [
+      {
+        heading: 'A benchmark score also measures the test',
+        paragraphs: [
+          'On December 9, TechTarget reported on a University of Illinois study auditing annotations in two text-to-SQL benchmarks. In the versions examined, the researchers identified annotation errors in 52.8% of 498 BIRD Mini-Dev examples and 62.8% of 121 Spider 2.0-Snow examples with public reference queries. These are findings about specific benchmark releases and reviewed subsets; they are not a general error rate for AI evaluations or a measure of every current dataset.',
+          'The study helps explain why. A benchmark compares a system response with a reference answer. If the prompt is ambiguous or the reference is wrong, the resulting score may penalize a valid response or reward the wrong behavior. The researchers used an AI assistant to produce diagnostic reports, then had SQL experts verify flagged cases and extend the review to recurring error patterns. Human adjudication remained part of the decision process.',
+        ],
+      },
+      {
+        heading: 'Keep the finding tied to the dataset revision',
+        paragraphs: [
+          'A benchmark is maintained data, not a timeless measuring stick. The BIRD Mini-Dev maintainers announced a 2026 update on October 28, following community feedback and human-in-the-loop review. They corrected annotations and replaced selected examples across SQLite, MySQL, and PostgreSQL. The current dataset description also records changes to ambiguous output requirements and reference SQL.',
+          'That timeline matters when reading a score or research result: the study audited earlier examples, while the maintainer later revised the dataset. Record the exact dataset release or commit used in every evaluation. When a reference answer changes, treat scores from the old and new revisions as different measurements unless you have rerun the comparison consistently.',
+        ],
+        bullets: [
+          'Store a stable dataset version with each run.',
+          'Track item-level changes to prompts, labels, and reference answers.',
+          'Re-run baselines after material corrections and report the revision.',
+        ],
+      },
+      {
+        heading: 'Build a review loop for evaluation examples',
+        paragraphs: [
+          'Start with clear acceptance rules for each item: what counts as correct, what evidence supports the reference, and how ambiguity should be handled. Sample across task types, data sources, difficulty levels, and important edge cases. Use automated checks to surface suspicious examples, then route them to qualified reviewers who can inspect the underlying evidence and document an adjudication.',
+          'When a finding changes a label or reference answer, preserve the previous version, the reason for the change, the reviewer decision, and which evaluation runs used it. This makes it possible to estimate how corrections affect results without silently rewriting history. An AI judge can help prioritize review; it should not be the sole authority for ground truth.',
+        ],
+      },
+      {
+        heading: 'Separate stable comparisons from test-set maintenance',
+        paragraphs: [
+          'Keep a frozen comparison set for model, prompt, or workflow changes, with a separate process for identifying defects and proposing corrections. If a correction is needed, version and revalidate the set, then rerun the relevant baselines. For high-impact uses, add representative workflow cases and report task-specific measures, sample sizes, and important slices alongside any aggregate score.',
+          'The practical question is not whether one benchmark is “good” or “bad.” It is whether the team can explain what was tested, which version was used, how the reference was checked, and what the result does and does not support. That is the foundation for a defensible AI release decision.',
+        ],
+      },
+    ],
+    references: [
+      { title: 'TechTarget, “AI accuracy scores don’t tell the whole story” (December 9, 2026)', url: 'https://www.techtarget.com/news/ai-accuracy-scores-dont-tell-the-whole-story/876003/' },
+      { title: 'Jin et al., “Pervasive Annotation Errors Break Text-to-SQL Benchmarks and Leaderboards” (arXiv:2601.08778; VLDB 2026)', url: 'https://arxiv.org/abs/2601.08778' },
+      { title: 'BIRD Mini-Dev maintainers, 2026 annotation update (October 28, 2026)', url: 'https://github.com/bird-bench/mini_dev' },
+      { title: 'BIRD Mini-Dev dataset card: current annotation and reference updates', url: 'https://huggingface.co/datasets/birdsql/bird_mini_dev' },
+    ],
+  },
 ];
 
 export const insightBySlug = Object.fromEntries(insights.map((insight) => [insight.slug, insight])) as Record<string, Insight>;
